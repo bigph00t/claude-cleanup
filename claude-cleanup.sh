@@ -65,18 +65,19 @@ get_process_age_hours() {
     # Parse etime format: [[DD-]HH:]MM:SS
     local days=0 hours=0 mins=0 secs=0
 
+    # Strip leading zeros to avoid octal interpretation (10# forces base 10)
     if [[ "$etime" =~ ^([0-9]+)-([0-9]+):([0-9]+):([0-9]+)$ ]]; then
-        days=${BASH_REMATCH[1]}
-        hours=${BASH_REMATCH[2]}
-        mins=${BASH_REMATCH[3]}
-        secs=${BASH_REMATCH[4]}
+        days=$((10#${BASH_REMATCH[1]}))
+        hours=$((10#${BASH_REMATCH[2]}))
+        mins=$((10#${BASH_REMATCH[3]}))
+        secs=$((10#${BASH_REMATCH[4]}))
     elif [[ "$etime" =~ ^([0-9]+):([0-9]+):([0-9]+)$ ]]; then
-        hours=${BASH_REMATCH[1]}
-        mins=${BASH_REMATCH[2]}
-        secs=${BASH_REMATCH[3]}
+        hours=$((10#${BASH_REMATCH[1]}))
+        mins=$((10#${BASH_REMATCH[2]}))
+        secs=$((10#${BASH_REMATCH[3]}))
     elif [[ "$etime" =~ ^([0-9]+):([0-9]+)$ ]]; then
-        mins=${BASH_REMATCH[1]}
-        secs=${BASH_REMATCH[2]}
+        mins=$((10#${BASH_REMATCH[1]}))
+        secs=$((10#${BASH_REMATCH[2]}))
     else
         return 1
     fi
