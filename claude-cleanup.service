@@ -1,0 +1,22 @@
+[Unit]
+Description=Claude Code Orphan Process Cleanup Daemon
+Documentation=https://github.com/bigph00t/claude-cleanup
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/claude-cleanup.sh
+Restart=on-failure
+RestartSec=60
+
+# Configuration via environment
+Environment=CLAUDE_CLEANUP_MAX_AGE_HOURS=4
+Environment=CLAUDE_CLEANUP_INTERVAL=300
+Environment=CLAUDE_CLEANUP_VERBOSE=false
+
+# Resource limits
+MemoryMax=50M
+CPUQuota=5%
+
+[Install]
+WantedBy=default.target
